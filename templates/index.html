@@ -1,0 +1,115 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Water Intake Tracker</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eaf7ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 400px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            text-align: center;
+            color: #0077b6;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0 15px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #0077b6;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #005f87;
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f4f4f4;
+            border-radius: 5px;
+        }
+
+        .success {
+            color: green;
+            font-weight: bold;
+        }
+
+        .pending {
+            color: orange;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>💧 Water Intake Tracker</h1>
+
+    <form action="/track" method="POST">
+        <label>Your Name</label>
+        <input type="text" name="name" required>
+
+        <label>Daily Goal (Glasses)</label>
+        <input type="number" name="goal" min="1" required>
+
+        <label>Glasses Drunk Today</label>
+        <input type="number" name="glasses" min="0" required>
+
+        <button type="submit">Track Progress</button>
+    </form>
+
+    {% if name %}
+    <div class="result">
+        <h2>Hello, {{ name }}!</h2>
+
+        <p><strong>Daily Goal:</strong> {{ goal }} glasses</p>
+        <p><strong>Consumed:</strong> {{ glasses }} glasses</p>
+        <p><strong>Remaining:</strong> {{ remaining }} glasses</p>
+
+        <p>
+            <strong>Status:</strong>
+            {% if status == "Goal completed" %}
+                <span class="success">{{ status }}</span>
+            {% else %}
+                <span class="pending">{{ status }}</span>
+            {% endif %}
+        </p>
+
+        <p>{{ message }}</p>
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
